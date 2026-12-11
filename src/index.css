@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior-x: none;
+    background-color: #f4eee1;
+    color: #00251b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Crisp hardware-composited 3D flipbook stage, spine bend & camera zoom */
+.flipbook-perspective {
+  perspective: 2400px;
+  perspective-origin: 50% 46%;
+}
+
+.flipbook-book-3d {
+  transform-style: preserve-3d;
+}
+
+.flipbook-leaf {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flipbook-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flipbook-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Vertical odometer/roller page-number transitions */
+@keyframes rollInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    filter: blur(0px);
+  }
+}
+
+@keyframes rollOutUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0%);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+    filter: blur(1px);
+  }
+}
+
+@keyframes rollInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    filter: blur(0px);
+  }
+}
+
+@keyframes rollOutDown {
+  0% {
+    opacity: 1;
+    transform: translateY(0%);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+    filter: blur(1px);
+  }
+}
+
+.animate-roll-in-up {
+  animation: rollInUp 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-roll-out-up {
+  animation: rollOutUp 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-roll-in-down {
+  animation: rollInDown 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-roll-out-down {
+  animation: rollOutDown 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Sliding title rail transition */
+@keyframes titleSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-title-slide {
+  animation: titleSlideIn 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle compositor-only directional turn arrow hint animations */
+@keyframes hintNudgeRight {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+@keyframes hintNudgeLeft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-5px, 0, 0);
+  }
+}
+
+@keyframes hintNudgeUp {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes hintNudgeDown {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.animate-hint-nudge-right {
+  animation: hintNudgeRight 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.animate-hint-nudge-left {
+  animation: hintNudgeLeft 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.animate-hint-nudge-up {
+  animation: hintNudgeUp 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.animate-hint-nudge-down {
+  animation: hintNudgeDown 1.35s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-roll-in-up,
+  .animate-roll-out-up,
+  .animate-roll-in-down,
+  .animate-roll-out-down,
+  .animate-title-slide {
+    animation-duration: 1ms !important;
+  }
+
+  .animate-hint-nudge-right,
+  .animate-hint-nudge-left,
+  .animate-hint-nudge-up,
+  .animate-hint-nudge-down {
+    animation: none !important;
+  }
+}
